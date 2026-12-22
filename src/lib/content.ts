@@ -10,7 +10,7 @@ export const profile = {
   email: "thaiquocse@gmail.com",
   github: "https://github.com/qshuse",
   linkedin: "",
-  cv: "/Tran-Thai-Quoc-CV.pdf",
+  cv: "/Tran_Thai_Quoc_Backend_Developer_CV.pdf",
 };
 
 export type Skill = {
