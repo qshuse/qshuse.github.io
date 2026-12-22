@@ -1,25 +1,9 @@
-# Backend Portfolio
+# Trần Thái Quốc
 
-Portfolio song ngữ của Trần Thái Quốc, xây dựng bằng Next.js App Router, TypeScript và Tailwind CSS.
+Backend Software Developer · Ho Chi Minh City, Vietnam
 
-## Chạy trên máy
+- Email: [thaiquocse@gmail.com](mailto:thaiquocse@gmail.com)
+- GitHub: [github.com/qshuse](https://github.com/qshuse)
+- CV: [Tran-Thai-Quoc-CV.pdf](public/Tran-Thai-Quoc-CV.pdf)
 
-```bash
-npm install
-npm run dev
-```
-
-Mở http://localhost:3000. Trang tiếng Anh ở `/en`, trang tiếng Việt ở `/vi`.
-
-```bash
-npm run lint
-npm run build
-npm start
-```
-
-Nội dung hai ngôn ngữ, thông tin liên hệ và các dự án nằm trong `src/lib/content.ts`.
-
-## Cập nhật thông tin liên hệ
-
-- Điền URL cá nhân vào `profile.linkedin` trong `src/lib/content.ts`. Trang tự ẩn liên kết khi giá trị này trống.
-- Thay `public/Tran-Thai-Quoc-CV.pdf` để cập nhật cả hai nút tải CV. Tệp này là bản sao độc lập với CV trên Desktop.
+**Tech:** C#, ASP.NET Core, Python, FastAPI, SQL Server, PostgreSQL, Redis, RabbitMQ, Docker, Nginx, Jenkins, ROS 2, Open-RMF
