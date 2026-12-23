@@ -33,6 +33,7 @@ type Project = {
   outcome: string;
   approach: string;
   implementation: string;
+  deployment?: string;
   tools: readonly string[];
 };
 
@@ -70,9 +71,9 @@ const stream = { id: "stream", tools: ["WebSocket", "SSE", "RabbitMQ", "FastAPI"
 const hosting = { id: "hosting", tools: ["Docker", "Docker Compose", "Jenkins"] } as const;
 const data = { id: "data", tools: ["MongoDB", "SQL Server", "PostgreSQL", "Dapper", "EF Core"] } as const;
 
-const mes = { id: "mes", date: "07/2026", tools: ["ASP.NET Core", "EF Core", "PostgreSQL", "RBAC", "JWT", "Redis", "MinIO"] } as const;
+const mes = { id: "mes", date: "07/2026", tools: ["ASP.NET Core", "EF Core", "PostgreSQL", "RBAC", "JWT", "Redis", "MinIO", "Docker", "Docker Compose", "Jenkins"] } as const;
 const fsm = { id: "fsm", date: "01/2025", tools: ["ASP.NET Core", "SQL Server", "Dapper", "RDLC"] } as const;
-const robot = { id: "robot", date: "01/2026", tools: ["Python", "FastAPI", "ROS 2", "Open-RMF", "PostgreSQL", "RabbitMQ", "WebSocket", "SSE"] } as const;
+const robot = { id: "robot", date: "01/2026", tools: ["Python", "FastAPI", "ROS 2", "Open-RMF", "PostgreSQL", "RabbitMQ", "WebSocket", "SSE", "Docker", "Docker Compose"] } as const;
 
 export const nimbusComponents = [
   { repo: "NimbusClient", name: "Nimbus Client" },
@@ -200,8 +201,8 @@ export const dictionaries: Record<Locale, Copy> = {
     experience: {
       title: "Work experience", role: "Backend Software Developer", affiliation: "A member of Becamex IDC",
       present: "Present", roleLabel: "Role",
-      collaboration: "I own the backend from the moment a feature is an idea until it runs on the server. With business analysts and fellow developers, I turn requirements into concrete rules: who can perform each action, what the data must satisfy and how the system responds to exceptions, such as moving a station to another factory while machines are still linked to it, or a robot that does not accept a task in time.",
-      summary: "From there, I design the API and data structures, build them in C# or Python and deploy them through Jenkins across 3 environments. Every change is first assessed for its impact on existing data, running workflows and the web and mobile apps that call the API, then verified with the QC team against everyday scenarios and edge cases before release.",
+      collaboration: "I work with business analysts and developers to turn feature ideas into business rules. We agree on who can perform each action, what data is required and how the system should handle exceptions.",
+      summary: "I build shared backend services in C# and Python so web and mobile apps apply the same validation and access checks. Before each release, I work with QC to catch regressions in existing workflows.",
     },
     projects: {
       title: "Projects at VNTT",
@@ -212,6 +213,7 @@ export const dictionaries: Record<Locale, Copy> = {
           outcome: "Proposed a layered backend architecture and designed its role-based access model. Factory administrators can give one team read-only access to production lines and let another edit them, all without a software release.",
           approach: "Permission checks and business rules serve different purposes. A user may have permission to edit a station, for example, but the service still blocks a transfer to another factory while machines at the original site remain linked to that station.",
           implementation: "When an administrator changes a role, the new permissions apply right away, and a logged-out session is shut off at once so it cannot be reused. Equipment attachments are stored in one place and linked to each equipment record, so production teams find them quickly instead of searching through folders or paper files.",
+          deployment: "I set up servers for three MES environments and configured Jenkins to build and publish Docker images. The pipeline validates the Docker Compose settings before each deployment.",
         },
         {
           ...robot, name: "Robot Fleet Management (Open-RMF)", role: "Backend developer",
@@ -219,6 +221,7 @@ export const dictionaries: Record<Locale, Copy> = {
           outcome: "I built the system from its first version and delivered most of its backend features, from the orchestration platform to the integration with real robots, so moving goods in the warehouse no longer depends on people driving or watching each robot.",
           approach: "My work includes the initial orchestration platform; dynamic configuration that lets operators add fleets and robots and adjust their settings from the web interface without a restart; the integration of AutoXing’s L600 mobile robot and FK-01 forklift for driving, lifting and lowering pallets and charging; receiving requests from the warehouse’s orchestration software and reporting progress at every step; streaming the position and status of every robot to the interface in real time; and a simulated fleet for testing.",
           implementation: "I also handled what happens on a real floor: detecting a disconnected robot within seconds, freeing a stuck robot, cancelling a running task, reporting at once when no robot accepts a task, and holding a robot until a handoff signal arrives before it moves on. As a result, AutoXing robots complete a whole delivery on their own: driving to the pickup, lifting the pallet, carrying it to the drop-off, setting it down and returning to the charger. Operators no longer assign tasks, move pallets or send robots to charge by hand, and only step in when the system raises an issue.",
+          deployment: "I used Docker Compose to deploy the Open-RMF backend across three environments. Keeping server settings separate let me use the same Docker image in all three.",
         },
         {
           ...fsm, name: "Field Service Management (FSM)", role: "Backend developer",
@@ -311,8 +314,8 @@ export const dictionaries: Record<Locale, Copy> = {
     experience: {
       title: "Kinh nghiệm làm việc", role: "Lập trình viên Backend", affiliation: "Thành viên Becamex IDC",
       present: "Hiện tại", roleLabel: "Vai trò",
-      collaboration: "Tôi phụ trách backend từ lúc tính năng còn là ý tưởng đến khi chạy trên máy chủ. Cùng BA và nhóm phát triển, tôi biến yêu cầu thành quy tắc cụ thể: ai được thực hiện thao tác nào, dữ liệu phải thỏa điều kiện gì và hệ thống phản hồi ra sao khi có ngoại lệ, chẳng hạn chuyển trạm sang nhà máy khác khi trạm còn gắn máy, hay robot không nhận việc kịp thời hạn.",
-      summary: "Từ đó, tôi thiết kế API và cấu trúc dữ liệu, viết bằng C# hoặc Python rồi tự triển khai qua Jenkins trên 3 môi trường. Mỗi thay đổi đều được đánh giá trước về ảnh hưởng đến dữ liệu cũ, quy trình đang chạy và các ứng dụng web, di động đang gọi API, sau đó cùng QC kiểm tra cả tình huống thường ngày lẫn trường hợp biên trước khi phát hành.",
+      collaboration: "Tôi cùng BA và nhóm phát triển phân tích ý tưởng cho từng tính năng, xác định ai được thực hiện từng thao tác, dữ liệu nào là bắt buộc và hệ thống cần xử lý ngoại lệ ra sao.",
+      summary: "Các dịch vụ backend tôi xây dựng bằng C# và Python giúp ứng dụng web và di động dùng chung quy tắc kiểm tra dữ liệu và phân quyền. Trước mỗi lần phát hành, tôi phối hợp với QC để phát hiện những thay đổi có thể gây lỗi cho các quy trình đang hoạt động.",
     },
     projects: {
       title: "Dự án tại VNTT",
@@ -323,6 +326,7 @@ export const dictionaries: Record<Locale, Copy> = {
           outcome: "Tôi đề xuất kiến trúc phân lớp và thiết kế mô hình phân quyền cho hệ thống. Quản trị viên có thể cấp quyền xem dây chuyền cho một nhóm và dành quyền chỉnh sửa cho nhóm khác mà không cần triển khai lại ứng dụng.",
           approach: "Tầng Service kiểm tra thêm các ràng buộc nghiệp vụ. Chẳng hạn, người có quyền sửa trạm vẫn không thể chuyển trạm sang nhà máy khác khi trạm còn gắn với máy ở nhà máy cũ.",
           implementation: "Khi quản trị viên đổi vai trò, quyền mới được áp dụng ngay; khi người dùng đăng xuất, phiên đăng nhập cũ bị vô hiệu hóa lập tức để không thể dùng lại. Tệp đính kèm của thiết bị được lưu tập trung và gắn với hồ sơ từng thiết bị, giúp tổ sản xuất tra cứu nhanh thay vì tìm trong thư mục hay giấy tờ rời.",
+          deployment: "Tôi thiết lập máy chủ cho ba môi trường của MES và cấu hình Jenkins để dựng và đẩy Docker image lên registry. Trước mỗi lần triển khai, Jenkins kiểm tra cấu hình Docker Compose của môi trường đích.",
         },
         {
           ...robot, name: "Điều phối đội robot (Open-RMF)", role: "Lập trình viên backend",
@@ -330,6 +334,7 @@ export const dictionaries: Record<Locale, Copy> = {
           outcome: "Tôi dựng hệ thống từ phiên bản đầu tiên và đảm nhận phần lớn tính năng backend, từ nền tảng điều phối đến việc kết nối robot thật, giúp việc vận chuyển hàng trong kho không còn phụ thuộc vào người điều khiển hay theo dõi từng robot.",
           approach: "Phần tôi trực tiếp làm gồm: dựng nền tảng điều phối ban đầu; cơ chế cấu hình động để người vận hành thêm đội robot, thêm robot và chỉnh thông số ngay trên giao diện web mà không phải khởi động lại; kết nối robot tự hành L600 và xe nâng FK-01 của AutoXing để di chuyển, nâng hạ pallet và về sạc; nhận yêu cầu từ phần mềm điều phối kho và báo lại tiến độ từng bước; truyền vị trí, trạng thái của mọi robot lên giao diện theo thời gian thực; dựng đội robot mô phỏng để kiểm thử.",
           implementation: "Tôi cũng xử lý các tình huống thường gặp khi chạy thật: phát hiện robot mất kết nối trong vài giây, gỡ robot bị kẹt, hủy tác vụ đang chạy, báo ngay khi không robot nào nhận việc và giữ robot chờ tín hiệu bàn giao hàng trước khi đi tiếp. Nhờ đó, robot AutoXing tự hoàn thành trọn chuyến vận chuyển: đến điểm lấy hàng, nâng pallet, chở đến điểm trả, hạ hàng rồi về trạm sạc. Người vận hành giảm thiểu thao tác thủ công như giao việc, chuyển pallet hay đưa robot đi sạc, và chỉ can thiệp khi hệ thống báo sự cố.",
+          deployment: "Tôi dùng Docker Compose để triển khai backend Open-RMF trên ba môi trường. Nhờ tách riêng cấu hình của từng máy chủ, cả ba môi trường đều dùng chung một Docker image.",
         },
         {
           ...fsm, name: "Quản lý hiện trường (FSM)", role: "Lập trình viên backend",

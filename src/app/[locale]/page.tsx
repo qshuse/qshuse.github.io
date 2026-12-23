@@ -12,7 +12,7 @@ import { dictionaries, isLocale, profile } from "@/lib/content";
 
 function DownloadCV({ label }: { label: string }) {
   return (
-    <a className="button button-secondary" href={profile.cv} download>
+    <a className="button button-secondary" href={profile.cv} download="Tran_Thai_Quoc_Backend_Developer.pdf">
       <Download size={17} aria-hidden />{label}
     </a>
   );
@@ -107,6 +107,7 @@ export default async function PortfolioPage({ params }: PageProps<"/[locale]">) 
                     <p className="mt-3">{project.outcome}</p>
                     <p className="mt-2">{project.approach}</p>
                     <p className="mt-2">{project.implementation}</p>
+                    {project.deployment && <p className="mt-2">{project.deployment}</p>}
                   </div>
                 </article>
               </li>
